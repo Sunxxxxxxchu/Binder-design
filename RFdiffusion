@@ -1,0 +1,12 @@
+# ================================
+# RFDiffussion 
+# ================================
+ 
+# Will set-up paths for modules 
+source /dtu/projects/RFdiffusion/setup.sh
+ 
+# RFdiffusion 
+module load RFdiffusion
+run_inference.py inference.input_pdb=${project_path}/data/1NUN_modified.pdb inference.output_prefix=${batch_path}/Backbone_outputs/backbn inference.num_designs=20  'ppi.hotspot_res=[B173,B251,B285,B317,B345]' denoiser.noise_scale_ca=0 denoiser.noise_scale_frame=0
+# traj dir was so far not needed and is removed to save space
+rm -rf ${batch_path}/Backbone_outputs/traj
